@@ -218,6 +218,7 @@ int CudaRasterizer::Rasterizer::forward(
 	float* out_color,
 	float* depth,
 	bool antialiasing,
+	bool orthographic,
 	int* radii,
 	bool debug)
 {
@@ -272,7 +273,8 @@ int CudaRasterizer::Rasterizer::forward(
 		tile_grid,
 		geomState.tiles_touched,
 		prefiltered,
-		antialiasing
+		antialiasing,
+		orthographic
 	), debug)
 
 	// Compute prefix sum over full list of touched tile counts by Gaussians
